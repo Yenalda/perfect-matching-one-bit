@@ -1,0 +1,8 @@
+block_size	blocks	min_cofactors	max_cofactors	min_example_mask
+2	36	4	4	3
+3	84	7	8	14
+4	126	10	16	29
+5	126	11	17	94
+6	84	8	10	63
+7	36	5	6	127
+8	9	3	3	255

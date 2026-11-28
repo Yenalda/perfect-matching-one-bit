@@ -33,3 +33,17 @@ It remains to consider a cone on a single input edge. Fix that edge to zero, lea
 ## Verification
 
 [MatchingDecomposition.lean](MatchingDecomposition.lean) formalizes the theorem for arbitrary $n$. It represents matchings as graphs of permutations and proves the result directly from finite-set and permutation lemmas. To reproduce, run `lake env lean /path/to/MatchingDecomposition.lean` in a Mathlib workspace. The project used Lean 4.36.0 and [mathlib `fc4f59e`](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842).
+
+## Exact counts for small instances
+
+For each block $S$, an assignment on $S$ leaves a Boolean function on the remaining edges. Each possible one-way message can represent only one such residual function. The exact number of distinct residual functions therefore determines the minimum worst-case length of a fixed-length message, by taking the ceiling of its base-two logarithm.
+
+The [enumerator](enumerate-cofactors.cpp) examines all 501 proper blocks of at least two edges of $K_{3,3}$ and all 65,518 of $K_{4,4}$. For every assignment on a block it projects each feasible perfect matching onto the complementary edges and removes projections containing a smaller feasible projection. The resulting antichain is the set of minimal true assignments of the residual function and identifies it uniquely. For an eight-edge block of $K_{4,4}$, there are between **37 and 178** distinct residual functions, depending on the block. This requires **6 to 8 bits**. [Counts for $K_{3,3}$](cofactors-3.tsv) · [Counts for $K_{4,4}$](cofactors-4.tsv)
+
+```sh
+c++ -std=c++20 -O3 -Wall -Wextra -pedantic enumerate-cofactors.cpp -o enumerate-cofactors
+./enumerate-cofactors 3
+./enumerate-cofactors 4
+```
+
+As an independent check, we recomputed the entire $3\times3$ table and all minimum-attaining examples in the $4\times4$ table directly from Boolean truth tables. Edges are numbered in row order starting at zero, and `min_example_mask` records one minimum-attaining block as a decimal bit mask.
